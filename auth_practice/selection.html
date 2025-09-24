@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELECTION LIST</title>
+</head>
+<body>
+
+    <h1 id="result"> The selected movie is...</h1>
+
+        <select id="movie" onchange="showmovie()">
+            <option value="Inception">Inception</option>
+            <option value="Interstellar">Interstellar</option>
+            <option value="The Matrix">The Matrix</option>
+            <option value="Joker">Joker</option>
+        </select>
+
+    <h2 id="result"></h2>
+
+    <script>
+        function showmovie() {
+            var movie = document.getElementById("movie").value;
+            document.getElementById("result").innerHTML="The selected movie is "+movie;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>JQuery</title>
+</head>
+<body>
+    
+    <div id="maindiv">
+        <h1 id="a" class="b">This is JQuery</h1>
+
+        <button id="btn">click me</button>
+        <h1 id="text">This is jquiery css</h1>
+    </div>
+
+    <script>
+        $("#a").html("This is JavaScript");
+        $("#btn").css({"color":"red"});
+        $("#text").css({"color":"green"});
+        $("#maindiv").css({"background-color":"blue"});
+
+        //add text to the maindiv
+        $("#maindiv").append("<h2>This is appended text</h2>");
+    </script>
+</body>
+</html>

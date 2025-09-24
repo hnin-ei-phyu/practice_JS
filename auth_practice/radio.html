@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio</title>
+</head>
+<body>
+    <h1>Radio Button</h1>
+    <form>
+        <input type="radio" name="languages" value="JavaScript"> JavaScript<br>
+        <input type="radio" name="languages" value="Python"> Python<br>
+        <input type="radio" name="languages" value="C++"> C++<br>
+
+        <button type="button" onclick="show()"> Show the selected language</button>
+
+        <h1 id="result"> The selected language is....</h1>
+    </form>
+</body>
+</html>
+
+<script>
+    function show() {
+        var languages=document.getElementsByName("languages");
+        for(var i=0;i<languages.length;i++) {
+            if(languages[i].checked) {
+                document.getElementById("result").innerHTML="The selected language is "+languages[i].value;
+            }
+        }
+    }
+</script>

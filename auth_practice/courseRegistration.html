@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration</title>
+</head>
+<body>
+    <h1>Course Registration</h1>
+
+    <form id="registrationForm">
+        <input type="text" placeholder="First name" id="firstName" name="firstName" class="form-control" required>
+        <br><br>
+        <input type="text" placeholder="Last name" id="lastName" name="lastName" class="form-control" required>
+        <br><br>
+
+        <label>Gender</label>
+        <input type="radio" name="gender" id="male" value="male"> Male
+        <input type="radio" name="gender" id="female" value="female"> Female
+        <br><br>
+
+        <label>Select Language</label>
+        <select id="languages" name="languages" class="form-control" required>
+            <option value="javascript">JavaScript</option>
+            <option value="java">Java</option>
+            <option value="php">PHP</option>
+        </select>
+        <br><br>
+
+        <label>Platform</label>
+        <input type="checkbox" id="online" name="platform" value="online"> Online
+        <input type="checkbox" id="offline" name="platform" value="offline"> Offline
+        <br><br>
+
+        <input type="submit" value="Register">
+    </form>
+
+    <h2>Registered Data</h2>
+    <div id="output"></div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // stop actual form submit (page reload)
+
+            // Get values
+            var firstName = document.getElementById("firstName").value;
+            var lastName = document.getElementById("lastName").value;
+            var gender = document.querySelector('input[name="gender"]:checked')?.value || "";
+            var language = document.getElementById("languages").value;
+            var platforms = Array.from(document.querySelectorAll('input[type=checkbox]:checked'))
+                                .map(cb => cb.value)
+                                .join(", ");
+
+            // Validate
+            if (firstName=="" || lastName=="" || gender=="" || language=="" || platforms=="") {
+                alert("Please fill all the fields");
+                return;
+            }
+
+            // Show data under form
+            var outputDiv = document.getElementById("output");
+            outputDiv.innerHTML += `
+                <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+                <p><strong>Gender:</strong> ${gender}</p>
+                <p><strong>Language:</strong> ${language}</p>
+                <p><strong>Platform:</strong> ${platforms}</p>
+                <hr>
+            `;
+
+            // Reset form
+            document.getElementById("registrationForm").reset();
+        });
+    </script>
+</body>
+</html>

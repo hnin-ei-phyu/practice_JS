@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check List</title>
+</head>
+<body>
+    
+    <h1 >Check box List</h1>
+    <form>
+        <input type="checkbox" id="Cricket" value="Cricket"> Cricket<br>
+        <input type="checkbox" id="Football" value="Football"> Football<br>
+        <input type="checkbox" id="Tennis" value="Tennis"> Tennis<br>
+        <input type="checkbox" id="Snooker" value="Snooker"> Snooker<br>
+
+        <button type="button" onclick="showSelected()">Show Selected Sports</button>
+    </form>
+    <h2 id="result"></h2>
+
+    <script>
+        function showSelected() {
+            var result = document.getElementById("result");
+            var checkboxes = document.querySelectorAll("input[type=checkbox]:checked");
+            checkboxes.forEach((checkbox) => {
+                result.innerHTML += checkbox.value + ", ";
+            });
+        }
+    </script>
+
+</html>
